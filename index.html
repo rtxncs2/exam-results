@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Result Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    min-height: 100vh;
+    padding: 20px;
+    color: #111827;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: 40px auto;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.08);
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #2563eb;
+    color: white;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    margin-bottom: 18px;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.error {
+    display: none;
+    color: #dc2626;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.loading {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.result {
+    display: none;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.success {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    font-size: 30px;
+}
+
+.result-header h2 {
+    margin-bottom: 6px;
+}
+
+.student-info {
+    text-align: center;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+    text-align: left;
+    background: #f9fafb;
+}
+
+td:last-child,
+th:last-child {
+    text-align: right;
+}
+
+.total-row {
+    font-weight: bold;
+    background: #eff6ff;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.summary-box {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.summary-label {
+    color: #6b7280;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.summary-value {
+    font-size: 21px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.back {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media(max-width:500px) {
+    .container {
+        margin: 10px auto;
+    }
+
+    .card {
+        padding: 25px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+
+    <div class="card" id="loginCard">
+
+        <div class="logo">🎓</div>
+
+        <h1>Exam Result Portal</h1>
+
+        <p class="subtitle">
+            Enter your registration number and password
+        </p>
+
+        <div class="loading" id="loading">
+            Loading results...
+        </div>
+
+        <div id="form">
+
+            <label>Registration Number</label>
+
+            <input
+                type="text"
+                id="regNo"
+                placeholder="Enter registration number"
+                autocomplete="off">
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter password">
+
+            <button onclick="login()">
+                View Result
+            </button>
+
+            <div class="error" id="error">
+                Invalid registration number or password.
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Examination Result Portal
+        </div>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div class="card result" id="resultCard">
+
+        <div class="result-header">
+
+            <div class="success">✓</div>
+
+            <h2>Examination Result</h2>
+
+            <div class="student-info" id="studentInfo"></div>
+
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Marks</th>
+                </tr>
+            </thead>
+
+            <tbody id="marksTable"></tbody>
+
+        </table>
+
+        <div class="summary">
+
+            <div class="summary-box">
+
+                <div class="summary-label">
+                    TOTAL
+                </div>
+
+                <div class="summary-value" id="total">
+                    -
+                </div>
+
+            </div>
+
+            <div class="summary-box">
+
+                <div class="summary-label">
+                    PERCENTAGE
+                </div>
+
+                <div class="summary-value" id="percentage">
+                    -
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="back" onclick="logout()">
+            Check Another Result
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let students = [];
+
+
+/* LOAD RESULTS */
+
+fetch("results.json?v=" + Date.now())
+
+.then(response => {
+
+    if (!response.ok) {
+        throw new Error("Unable to load results");
+    }
+
+    return response.json();
+
+})
+
+.then(data => {
+
+    students = data;
+
+    document.getElementById("loading")
+        .style.display = "none";
+
+})
+
+.catch(error => {
+
+    document.getElementById("loading")
+        .textContent =
+        "Unable to load result system.";
+
+    console.error(error);
+
+});
+
+
+/* LOGIN */
+
+function login() {
+
+    const regNo =
+        document.getElementById("regNo")
+        .value.trim();
+
+    const password =
+        document.getElementById("password")
+        .value;
+
+    const error =
+        document.getElementById("error");
+
+
+    const student = students.find(student =>
+        student.regNo.toLowerCase() === regNo.toLowerCase() &&
+        student.password === password
+    );
+
+
+    if (!student) {
+
+        error.style.display = "block";
+
+        return;
+    }
+
+
+    error.style.display = "none";
+
+
+    showResult(student);
+}
+
+
+/* SHOW RESULT */
+
+function showResult(student) {
+
+    document.getElementById("loginCard")
+        .style.display = "none";
+
+    document.getElementById("resultCard")
+        .style.display = "block";
+
+
+    document.getElementById("studentInfo")
+        .textContent =
+        student.name +
+        " • Registration No: " +
+        student.regNo;
+
+
+    const table =
+        document.getElementById("marksTable");
+
+    table.innerHTML = "";
+
+
+    let total = 0;
+
+    const subjects = Object.keys(student.marks);
+
+
+    subjects.forEach(subject => {
+
+        const marks =
+            Number(student.marks[subject]);
+
+        total += marks;
+
+
+        const row =
+            document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${escapeHTML(subject)}</td>
+            <td>${marks}</td>
+        `;
+
+        table.appendChild(row);
+
+    });
+
+
+    const totalPossible =
+        subjects.length * 100;
+
+    const percentage =
+        (total / totalPossible) * 100;
+
+
+    const totalRow =
+        document.createElement("tr");
+
+    totalRow.className = "total-row";
+
+    totalRow.innerHTML = `
+        <td>Total</td>
+        <td>${total} / ${totalPossible}</td>
+    `;
+
+    table.appendChild(totalRow);
+
+
+    document.getElementById("total")
+        .textContent =
+        total + " / " + totalPossible;
+
+
+    document.getElementById("percentage")
+        .textContent =
+        percentage.toFixed(2) + "%";
+}
+
+
+/* LOGOUT */
+
+function logout() {
+
+    document.getElementById("resultCard")
+        .style.display = "none";
+
+    document.getElementById("loginCard")
+        .style.display = "block";
+
+    document.getElementById("regNo")
+        .value = "";
+
+    document.getElementById("password")
+        .value = "";
+
+}
+
+
+/* BASIC HTML ESCAPING */
+
+function escapeHTML(text) {
+
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+</script>
+
+</body>
+</html>

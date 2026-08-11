@@ -1,0 +1,158 @@
+[
+  {
+    "regNo": "STU1001",
+    "password": "STU@1001",
+    "name": "Arun Kumar",
+    "marks": {
+      "English": 78,
+      "Mathematics": 85,
+      "Physics": 72,
+      "Chemistry": 80,
+      "Biology": 88,
+      "Computer Science": 91
+    }
+  },
+  {
+    "regNo": "STU1002",
+    "password": "STU@1002",
+    "name": "Anjali Menon",
+    "marks": {
+      "English": 91,
+      "Mathematics": 94,
+      "Physics": 89,
+      "Chemistry": 92,
+      "Biology": 95,
+      "Computer Science": 97
+    }
+  },
+  {
+    "regNo": "STU1003",
+    "password": "STU@1003",
+    "name": "Rahul Das",
+    "marks": {
+      "English": 65,
+      "Mathematics": 71,
+      "Physics": 68,
+      "Chemistry": 74,
+      "Biology": 70,
+      "Computer Science": 76
+    }
+  },
+  {
+    "regNo": "STU1004",
+    "password": "STU@1004",
+    "name": "Meera Nair",
+    "marks": {
+      "English": 84,
+      "Mathematics": 89,
+      "Physics": 86,
+      "Chemistry": 83,
+      "Biology": 90,
+      "Computer Science": 88
+    }
+  },
+  {
+    "regNo": "STU1005",
+    "password": "STU@1005",
+    "name": "Vishnu Raj",
+    "marks": {
+      "English": 72,
+      "Mathematics": 67,
+      "Physics": 75,
+      "Chemistry": 70,
+      "Biology": 73,
+      "Computer Science": 69
+    }
+  },
+  {
+    "regNo": "STU1006",
+    "password": "STU@1006",
+    "name": "Neha Joseph",
+    "marks": {
+      "English": 88,
+      "Mathematics": 82,
+      "Physics": 90,
+      "Chemistry": 87,
+      "Biology": 85,
+      "Computer Science": 93
+    }
+  },
+  {
+    "regNo": "STU1007",
+    "password": "STU@1007",
+    "name": "Akhil Thomas",
+    "marks": {
+      "English": 56,
+      "Mathematics": 63,
+      "Physics": 59,
+      "Chemistry": 61,
+      "Biology": 65,
+      "Computer Science": 70
+    }
+  },
+  {
+    "regNo": "STU1008",
+    "password": "STU@1008",
+    "name": "Diya Krishnan",
+    "marks": {
+      "English": 96,
+      "Mathematics": 98,
+      "Physics": 94,
+      "Chemistry": 96,
+      "Biology": 97,
+      "Computer Science": 99
+    }
+  },
+  {
+    "regNo": "STU1009",
+    "password": "STU@1009",
+    "name": "Sanjay Kumar",
+    "marks": {
+      "English": 74,
+      "Mathematics": 79,
+      "Physics": 73,
+      "Chemistry": 77,
+      "Biology": 81,
+      "Computer Science": 75
+    }
+  },
+  {
+    "regNo": "STU1010",
+    "password": "STU@1010",
+    "name": "Manu George",
+    "marks": {
+      "English": 82,
+      "Mathematics": 87,
+      "Physics": 84,
+      "Chemistry": 89,
+      "Biology": 86,
+      "Computer Science": 90
+    }
+  },
+  {
+    "regNo": "56789",
+    "password": "123456",
+    "name": "sarah alex",
+    "marks": {
+      "English": 67,
+      "Mathematics": 90,
+      "Physics": 78,
+      "Chemistry": 98,
+      "Biology": 67,
+      "Computer Science": 87
+    }
+  },
+  {
+    "regNo": "678",
+    "password": "123456",
+    "name": "aby tomy",
+    "marks": {
+      "English": 57,
+      "Mathematics": 87,
+      "Physics": 68,
+      "Chemistry": 78,
+      "Biology": 90,
+      "Computer Science": 57
+    }
+  }
+]

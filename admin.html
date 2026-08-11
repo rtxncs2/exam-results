@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Teacher Result Manager</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    padding: 20px;
+    color: #111827;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.06);
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
+    padding: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+}
+
+.marks-title {
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.marks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #6b7280;
+}
+
+.danger {
+    background: #dc2626;
+}
+
+.search {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.count {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.student {
+    border: 1px solid #e5e7eb;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.student-info strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.student-info span {
+    display: block;
+    color: #6b7280;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+}
+
+.actions button {
+    padding: 9px 12px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+
+    .form-grid,
+    .marks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .student {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .actions {
+        width: 100%;
+    }
+
+    .actions button {
+        flex: 1;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<div class="card">
+
+<h1>Teacher Result Manager</h1>
+
+<p class="subtitle">
+Add or edit student examination results
+</p>
+
+
+<div class="form-grid">
+
+<div class="field">
+
+<label>Student Name</label>
+
+<input
+id="name"
+placeholder="Student name">
+
+</div>
+
+
+<div class="field">
+
+<label>Registration Number</label>
+
+<input
+id="regNo"
+placeholder="Registration number">
+
+</div>
+
+
+<div class="field">
+
+<label>Password</label>
+
+<input
+id="password"
+placeholder="Student password">
+
+</div>
+
+</div>
+
+
+<h3 class="marks-title">
+Subject Marks
+</h3>
+
+
+<div class="marks-grid">
+
+<div class="field">
+
+<label>English</label>
+
+<input
+type="number"
+id="english"
+min="0"
+max="100"
+placeholder="0 - 100">
+
+</div>
+
+
+<div class="field">
+
+<label>Mathematics</label>
+
+<input
+type="number"
+id="mathematics"
+min="0"
+max="100"
+placeholder="0 - 100">
+
+</div>
+
+
+<div class="field">
+
+<label>Physics</label>
+
+<input
+type="number"
+id="physics"
+min="0"
+max="100"
+placeholder="0 - 100">
+
+</div>
+
+
+<div class="field">
+
+<label>Chemistry</label>
+
+<input
+type="number"
+id="chemistry"
+min="0"
+max="100"
+placeholder="0 - 100">
+
+</div>
+
+
+<div class="field">
+
+<label>Biology</label>
+
+<input
+type="number"
+id="biology"
+min="0"
+max="100"
+placeholder="0 - 100">
+
+</div>
+
+
+<div class="field">
+
+<label>Computer Science</label>
+
+<input
+type="number"
+id="computer"
+min="0"
+max="100"
+placeholder="0 - 100">
+
+</div>
+
+</div>
+
+
+<div class="buttons">
+
+<button onclick="saveStudent()">
+Add Student
+</button>
+
+<button
+class="secondary"
+onclick="downloadJSON()">
+
+Download results.json
+</button>
+
+<button
+class="secondary"
+onclick="document.getElementById('file').click()">
+
+Import results.json
+</button>
+
+<input
+type="file"
+id="file"
+accept=".json"
+style="display:none"
+onchange="importJSON(event)">
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<input
+class="search"
+id="search"
+placeholder="Search students or registration number..."
+oninput="render()">
+
+<div class="count" id="count"></div>
+
+<div id="studentList"></div>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+let students = [];
+
+let editIndex = -1;
+
+
+/* LOAD DATA */
+
+fetch("results.json?v=" + Date.now())
+
+.then(response => response.json())
+
+.then(data => {
+
+    students = data;
+
+    render();
+
+})
+
+.catch(() => {
+
+    students = [];
+
+    render();
+
+});
+
+
+/* SAVE STUDENT */
+
+function saveStudent() {
+
+    const name =
+        document.getElementById("name")
+        .value.trim();
+
+    const regNo =
+        document.getElementById("regNo")
+        .value.trim();
+
+    const password =
+        document.getElementById("password")
+        .value;
+
+
+    const marks = {
+
+        "English":
+            getMark("english"),
+
+        "Mathematics":
+            getMark("mathematics"),
+
+        "Physics":
+            getMark("physics"),
+
+        "Chemistry":
+            getMark("chemistry"),
+
+        "Biology":
+            getMark("biology"),
+
+        "Computer Science":
+            getMark("computer")
+
+    };
+
+
+    if (!name || !regNo || !password) {
+
+        alert("Please enter student name, registration number and password.");
+
+        return;
+    }
+
+
+    if (
+        Object.values(marks).some(
+            mark => mark === null
+        )
+    ) {
+
+        alert(
+            "Please enter valid marks from 0 to 100 for all subjects."
+        );
+
+        return;
+    }
+
+
+    const student = {
+
+        regNo: regNo,
+
+        password: password,
+
+        name: name,
+
+        marks: marks
+
+    };
+
+
+    if (editIndex === -1) {
+
+        students.push(student);
+
+    } else {
+
+        students[editIndex] = student;
+
+        editIndex = -1;
+
+    }
+
+
+    clearForm();
+
+    render();
+
+}
+
+
+/* GET MARK */
+
+function getMark(id) {
+
+    const value =
+        document.getElementById(id).value;
+
+    if (value === "") {
+        return null;
+    }
+
+    const mark = Number(value);
+
+    if (
+        !Number.isInteger(mark) ||
+        mark < 0 ||
+        mark > 100
+    ) {
+
+        return null;
+    }
+
+    return mark;
+}
+
+
+/* EDIT */
+
+function editStudent(index) {
+
+    const student = students[index];
+
+
+    document.getElementById("name")
+        .value = student.name;
+
+    document.getElementById("regNo")
+        .value = student.regNo;
+
+    document.getElementById("password")
+        .value = student.password;
+
+
+    document.getElementById("english")
+        .value = student.marks["English"];
+
+    document.getElementById("mathematics")
+        .value = student.marks["Mathematics"];
+
+    document.getElementById("physics")
+        .value = student.marks["Physics"];
+
+    document.getElementById("chemistry")
+        .value = student.marks["Chemistry"];
+
+    document.getElementById("biology")
+        .value = student.marks["Biology"];
+
+    document.getElementById("computer")
+        .value =
+        student.marks["Computer Science"];
+
+
+    editIndex = index;
+
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* DELETE */
+
+function deleteStudent(index) {
+
+    if (
+        confirm("Delete this student's result?")
+    ) {
+
+        students.splice(index, 1);
+
+        render();
+
+    }
+
+}
+
+
+/* DISPLAY */
+
+function render() {
+
+    const list =
+        document.getElementById("studentList");
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+
+    list.innerHTML = "";
+
+
+    const filtered =
+        students.filter(student =>
+
+            student.name
+                .toLowerCase()
+                .includes(search)
+
+            ||
+
+            student.regNo
+                .toLowerCase()
+                .includes(search)
+
+        );
+
+
+    document.getElementById("count")
+        .textContent =
+        `${filtered.length} student(s)`;
+
+
+    filtered.forEach(student => {
+
+        const realIndex =
+            students.indexOf(student);
+
+
+        let total = 0;
+
+        Object.values(student.marks)
+            .forEach(mark => {
+                total += Number(mark);
+            });
+
+
+        const percentage =
+            total / 6;
+
+
+        const div =
+            document.createElement("div");
+
+        div.className = "student";
+
+
+        div.innerHTML = `
+
+            <div class="student-info">
+
+                <strong>
+                    ${escapeHTML(student.name)}
+                </strong>
+
+                <span>
+                    Registration:
+                    ${escapeHTML(student.regNo)}
+                </span>
+
+                <span>
+                    Total:
+                    ${total}/600
+                    •
+                    ${percentage.toFixed(2)}%
+                </span>
+
+            </div>
+
+            <div class="actions">
+
+                <button
+                    onclick="editStudent(${realIndex})">
+                    Edit
+                </button>
+
+                <button
+                    class="danger"
+                    onclick="deleteStudent(${realIndex})">
+                    Delete
+                </button>
+
+            </div>
+
+        `;
+
+
+        list.appendChild(div);
+
+    });
+
+}
+
+
+/* CLEAR */
+
+function clearForm() {
+
+    document.getElementById("name").value = "";
+
+    document.getElementById("regNo").value = "";
+
+    document.getElementById("password").value = "";
+
+    document.getElementById("english").value = "";
+
+    document.getElementById("mathematics").value = "";
+
+    document.getElementById("physics").value = "";
+
+    document.getElementById("chemistry").value = "";
+
+    document.getElementById("biology").value = "";
+
+    document.getElementById("computer").value = "";
+
+}
+
+
+/* DOWNLOAD */
+
+function downloadJSON() {
+
+    const json =
+        JSON.stringify(
+            students,
+            null,
+            2
+        );
+
+
+    const blob =
+        new Blob(
+            [json],
+            {
+                type: "application/json"
+            }
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const a =
+        document.createElement("a");
+
+    a.href = url;
+
+    a.download = "results.json";
+
+    a.click();
+
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* IMPORT */
+
+function importJSON(event) {
+
+    const file =
+        event.target.files[0];
+
+    if (!file) return;
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload = function(e) {
+
+        try {
+
+            const data =
+                JSON.parse(e.target.result);
+
+
+            if (!Array.isArray(data)) {
+                throw new Error();
+            }
+
+
+            students = data;
+
+            render();
+
+
+            alert(
+                "Results imported successfully."
+            );
+
+        } catch {
+
+            alert(
+                "Invalid results.json file."
+            );
+
+        }
+
+    };
+
+
+    reader.readAsText(file);
+
+}
+
+
+/* ESCAPE HTML */
+
+function escapeHTML(text) {
+
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+</script>
+
+</body>
+
+</html>
